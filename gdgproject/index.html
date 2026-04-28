@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mandi-Agent 2.0 | Autonomous Trade Representative</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="glass-panel main-header">
+            <div class="logo-area">
+                <i data-lucide="bot"></i>
+                <h1>Mandi-Agent 2.0 <span>Enterprise Autonomous Trade</span></h1>
+            </div>
+            <div class="api-key-container">
+                <i data-lucide="key"></i>
+                <input type="password" id="gemini-api-key" placeholder="Enter Gemini API Key..." />
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="dashboard">
+            
+            <!-- Left Pane: Control & Logistics -->
+            <section class="logistics-pane">
+                
+                <div class="glass-panel config-panel">
+                    <h2><i data-lucide="settings"></i> Trade Parameters</h2>
+                    <div class="form-group row">
+                        <div class="input-wrap">
+                            <label>Crop Type</label>
+                            <input type="text" id="cropName" value="Alphonso Mango" />
+                        </div>
+                        <div class="input-wrap">
+                            <label>Quantity (kg)</label>
+                            <input type="number" id="cropQty" value="1200" />
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="input-wrap">
+                            <label>Vision Grade</label>
+                            <select id="cropGrade">
+                                <option value="A+">A+ (Premium, 95% Ripeness)</option>
+                                <option value="A">A (Standard)</option>
+                                <option value="B">B (Acceptable)</option>
+                            </select>
+                        </div>
+                        <div class="input-wrap">
+                            <label>Min. Price (₹/kg)</label>
+                            <input type="number" id="minPrice" value="150" />
+                        </div>
+                    </div>
+                    <button class="primary-btn glow" id="start-negotiation-btn">
+                        <i data-lucide="zap"></i> Initiate Autonomous Trade
+                    </button>
+                </div>
+
+                <div class="glass-panel map-panel">
+                    <div class="map-header">
+                        <h2><i data-lucide="map"></i> Active Route Monitoring</h2>
+                        <span class="status-badge pulse-green" id="route-status-badge">All Clear</span>
+                    </div>
+                    <div class="map-visual">
+                        <div class="route-line">
+                            <div class="node farm"><i data-lucide="tractor"></i><span>Farm</span></div>
+                            <div class="progress-bar"><div class="fill" id="truck-progress"></div></div>
+                            <div class="node buyer" id="target-destination-node"><i data-lucide="store"></i><span id="destination-label">Buyer Market</span></div>
+                        </div>
+                        <!-- Emergency Pivot Path (Hidden Initially) -->
+                        <div class="route-line pivot-route hidden" id="pivot-route-ui">
+                            <div class="progress-bar secondary-path"><div class="fill split-fill"></div></div>
+                            <div class="node processor"><i data-lucide="factory"></i><span>Juice Factory (Backup)</span></div>
+                        </div>
+                    </div>
+                    <!-- God Mode Controls -->
+                    <div class="god-mode-controls">
+                        <p>Presentation Sandbox (God Mode)</p>
+                        <button class="danger-btn" id="trigger-traffic-btn">
+                            <i data-lucide="alert-triangle"></i> Inject Traffic Delay
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Pane: Agentic Trace -->
+            <section class="glass-panel trace-pane">
+                <div class="trace-header">
+                    <h2><i data-lucide="terminal"></i> Agentic Trace Terminal</h2>
+                    <div class="agent-status" id="agent-status-indicator">Idle</div>
+                </div>
+                <div class="terminal-window" id="terminal-output">
+                    <!-- Logs will populate here -->
+                    <div class="log-entry system"><span class="timestamp">[SYSTEM]</span> Mandi-Agent Control Tower Initialized. Waiting to begin...</div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
